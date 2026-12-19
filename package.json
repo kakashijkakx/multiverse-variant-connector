@@ -1,0 +1,24 @@
+{
+  "name": "multiverse-variant-connector",
+  "version": "1.0.0",
+  "description": "Connect variants from the multiverse",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "example": "node examples/basic-usage.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "multiverse",
+    "variants",
+    "connector",
+    "parallel-universe",
+    "sci-fi"
+  ],
+  "author": "Kakashi",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
