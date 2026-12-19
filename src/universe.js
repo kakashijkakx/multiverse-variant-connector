@@ -1,7 +1,7 @@
 import { Variant } from './variant.js';
 
 /**
- * Represents a single universe in the multiverse
+ * מייצג יקום בודד ביקום המקביל
  */
 export class Universe {
   /**
@@ -14,7 +14,7 @@ export class Universe {
   }
 
   /**
-   * Find or generate a variant of the given entity in this universe
+   * מצא או צור גרסה של הישות הנתונה ביקום זה
    * @param {string} entityName
    * @returns {Promise<Variant|null>}
    */
@@ -23,10 +23,10 @@ export class Universe {
       return this.variants.get(entityName);
     }
 
-    // Simulate discovery delay
+    // סימולציה של עיכוב בגילוי
     await new Promise((r) => setTimeout(r, 10 + Math.random() * 40));
 
-    // Random chance of existing in this universe
+    // סיכוי אקראי לקיום ביקום זה
     if (Math.random() > 0.25) {
       const variant = new Variant({
         name: entityName,
@@ -41,7 +41,7 @@ export class Universe {
   }
 
   /**
-   * Generate plausible attributes for a variant
+   * צור מאפיינים סבירים לגרסה
    * @private
    */
   #generateAttributes(name) {
@@ -51,7 +51,7 @@ export class Universe {
       timelineDrift: Number((Math.random() * 2 - 1).toFixed(3))
     };
 
-    // Fun Easter egg for the creator
+    // ביצת פסחא ליוצר
     if (name.toLowerCase().includes('kakashi')) {
       base.chakraLevel = Math.floor(Math.random() * 10000) + 5000;
       base.sharingans = Math.random() > 0.5 ? 1 : 2;
