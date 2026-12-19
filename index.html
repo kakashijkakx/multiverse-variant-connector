@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multiverse Variant Connector</title>
+  <style>
+    :root {
+      --bg: #0a0a12;
+      --card: #12121f;
+      --accent: #7b5cff;
+      --accent2: #00e5ff;
+      --text: #e8e8ff;
+      --muted: #9a9ab8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated starfield */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--duration) ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 1.25rem;
+      padding: 0.35rem 0.9rem;
+      background: rgba(123, 92, 255, 0.15);
+      border: 1px solid rgba(123, 92, 255, 0.4);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(123, 92, 255, 0.2);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent2);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .demo {
+      background: var(--card);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .demo h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--accent2);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+      padding: 0.7rem 1rem;
+      background: #0d0d18;
+      border: 1px solid rgba(123, 92, 255, 0.35);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      padding: 0.7rem 1.4rem;
+      background: linear-gradient(135deg, var(--accent), #5a3fd4);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    #output {
+      background: #0d0d18;
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      font-family: 'Cascadia Code', 'Fira Code', monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      min-height: 120px;
+      color: #b8f0ff;
+      white-space: pre-wrap;
+      border: 1px solid rgba(0, 229, 255, 0.15);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 1rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+    <header>
+      <h1>Multiverse Variant Connector</h1>
+      <p class="subtitle">Discover, link, and synchronize alternate versions of any entity across parallel universes.</p>
+      <span class="badge">v1.0.0 &bull; MIT License</span>
+    </header>
+
+    <div class="cards">
+      <div class="card">
+        <h3>🔍 Variant Discovery</h3>
+        <p>Scan known universes and uncover alternate versions of any entity.</p>
+      </div>
+      <div class="card">
+        <h3>🔗 Cross-Universe Links</h3>
+        <p>Establish stable connections between variants from different timelines.</p>
+      </div>
+      <div class="card">
+        <h3>🔄 State Sync</h3>
+        <p>Optionally synchronize attributes across linked variants safely.</p>
+      </div>
+    </div>
+
+    <div class="demo">
+      <h2>Live Demo</h2>
+      <div class="controls">
+        <input type="text" id="entityInput" placeholder="Enter entity name (e.g. Kakashi)" value="Kakashi" />
+        <button onclick="discover()">Discover Variants</button>
+      </div>
+      <div id="output">Ready to scan the multiverse...</div>
+    </div>
+
+    <footer>
+      Built for the multiverse &bull;
+      <a href="https://github.com/kakashijkakx/multiverse-variant-connector" target="_blank">View on GitHub</a>
+    </footer>
+  </div>
+
+  <script>
+    // Generate starfield
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 2.5 + 0.5;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.setProperty('--duration', (Math.random() * 4 + 2) + 's');
+      star.style.animationDelay = Math.random() * 5 + 's';
+      starsEl.appendChild(star);
+    }
+
+    const alignments = ['light', 'dark', 'neutral', 'chaotic'];
+    const universes = ['Prime', 'Mirror', 'Fractured', 'Echo-7', 'Nullspace', 'Chronos-3'];
+
+    function randomAttributes(name) {
+      const attrs = {
+        powerLevel: Math.floor(Math.random() * 100) + 1,
+        alignment: alignments[Math.floor(Math.random() * alignments.length)],
+        timelineDrift: (Math.random() * 2 - 1).toFixed(3)
+      };
+      if (name.toLowerCase().includes('kakashi')) {
+        attrs.chakraLevel = Math.floor(Math.random() * 10000) + 5000;
+        attrs.sharingans = Math.random() > 0.5 ? 1 : 2;
+      }
+      return attrs;
+    }
+
+    function discover() {
+      const name = document.getElementById('entityInput').value.trim() || 'Unknown';
+      const output = document.getElementById('output');
+      output.textContent = `🔍 Scanning multiverse for "${name}"...\n`;
+
+      setTimeout(() => {
+        const count = Math.floor(Math.random() * 3) + 2;
+        const selected = [...universes].sort(() => Math.random() - 0.5).slice(0, count);
+        let result = `Found ${count} variant(s) of "${name}":\n\n`;
+
+        selected.forEach((uni, i) => {
+          const attrs = randomAttributes(name);
+          result += `${i + 1}. ${name} — ${uni}\n`;
+          result += `   ${JSON.stringify(attrs)}\n\n`;
+        });
+
+        result += '✅ Scan complete.';
+        output.textContent = result;
+      }, 600 + Math.random() * 400);
+    }
+  </script>
+</body>
+</html>
