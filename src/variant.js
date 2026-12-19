@@ -1,5 +1,5 @@
 /**
- * Represents a single variant of an entity in a specific universe
+ * מייצג גרסה בודדת של ישות ביקום ספציפי
  */
 export class Variant {
   /**
@@ -17,14 +17,14 @@ export class Variant {
   }
 
   /**
-   * Get a summary of this variant
+   * קבל תיאור קצר של הגרסה הזו
    */
   describe() {
-    return `${this.name} from ${this.universe} [${Object.keys(this.attributes).length} attributes]`;
+    return `${this.name} מתוך ${this.universe} [${Object.keys(this.attributes).length} מאפיינים]`;
   }
 
   /**
-   * Clone this variant into another universe (creates a new Variant)
+   * שכפל את הגרסה הזו ליקום אחר (יוצר Variant חדש)
    * @param {string} targetUniverse
    */
   cloneTo(targetUniverse) {
