@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מחבר גרסאות היקום המקביל</title>
+  <title>מחבר וריאנטים רב-יקומי</title>
   <style>
     :root {
       --bg: #0a0a12;
@@ -220,38 +220,38 @@
 
   <div class="container">
     <header>
-      <h1>מחבר גרסאות היקום המקביל</h1>
-      <p class="subtitle">גלה, קשר וסנכרן גרסאות חלופיות של כל ישות בין יקומים מקבילים.</p>
+      <h1>מחבר וריאנטים רב-יקומי</h1>
+      <p class="subtitle">גלו, חברו וסנכרנו וריאנטים חלופיים של כל ישות בין יקומים מקבילים.</p>
       <span class="badge">גרסה 1.0.0 &bull; רישיון MIT</span>
     </header>
 
     <div class="cards">
       <div class="card">
-        <h3>🔍 גילוי גרסאות</h3>
-        <p>סרוק יקומים ידועים וחשוף גרסאות חלופיות של כל ישות.</p>
+        <h3>🔍 גילוי וריאנטים</h3>
+        <p>סריקת יקומים ידועים וחשיפת גרסאות חלופיות של כל ישות.</p>
       </div>
       <div class="card">
         <h3>🔗 קישורים בין-יקומיים</h3>
-        <p>צור חיבורים יציבים בין גרסאות מציר-זמן שונים.</p>
+        <p>יצירת חיבורים יציבים בין וריאנטים מציר-זמן שונים.</p>
       </div>
       <div class="card">
         <h3>🔄 סנכרון מצב</h3>
-        <p>סנכרן מאפיינים בין גרסאות מקושרות באופן בטוח.</p>
+        <p>סנכרון מאפיינים בין וריאנטים מקושרים באופן בטוח.</p>
       </div>
     </div>
 
     <div class="demo">
       <h2>הדגמה חיה</h2>
       <div class="controls">
-        <input type="text" id="entityInput" placeholder="הזן שם ישות (לדוגמה: Kakashi)" value="Kakashi" />
-        <button onclick="discover()">גלה גרסאות</button>
+        <input type="text" id="entityInput" placeholder="הזינו שם ישות (לדוגמה: Kakashi)" value="Kakashi" />
+        <button onclick="discover()">גלה וריאנטים</button>
       </div>
-      <div id="output">מוכן לסרוק את היקום המקביל...</div>
+      <div id="output">מוכן לסרוק את הרב-יקום...</div>
     </div>
 
     <footer>
-      נבנה עבור היקום המקביל &bull;
-      <a href="https://github.com/kakashijkakx/multiverse-variant-connector" target="_blank">צפה ב-GitHub</a>
+      נבנה עבור הרב-יקום &bull;
+      <a href="https://github.com/kakashijkakx/multiverse-variant-connector" target="_blank">צפו ב-GitHub</a>
     </footer>
   </div>
 
@@ -275,13 +275,13 @@
 
     function randomAttributes(name) {
       const attrs = {
-        רמת_כוח: Math.floor(Math.random() * 100) + 1,
-        יישור: alignments[Math.floor(Math.random() * alignments.length)],
-        סטיית_ציר_זמן: (Math.random() * 2 - 1).toFixed(3)
+        'רמת כוח': Math.floor(Math.random() * 100) + 1,
+        'יישור': alignments[Math.floor(Math.random() * alignments.length)],
+        'סטיית ציר זמן': (Math.random() * 2 - 1).toFixed(3)
       };
       if (name.toLowerCase().includes('kakashi')) {
-        attrs.רמת_צאקרה = Math.floor(Math.random() * 10000) + 5000;
-        attrs.שארינגאנים = Math.random() > 0.5 ? 1 : 2;
+        attrs['רמת צ'אקרה'] = Math.floor(Math.random() * 10000) + 5000;
+        attrs['שארינגאנים'] = Math.random() > 0.5 ? 1 : 2;
       }
       return attrs;
     }
@@ -289,12 +289,12 @@
     function discover() {
       const name = document.getElementById('entityInput').value.trim() || 'לא ידוע';
       const output = document.getElementById('output');
-      output.textContent = `🔍 סורק את היקום המקביל עבור "${name}"...\n`;
+      output.textContent = `🔍 סורק את הרב-יקום עבור "${name}"...\n`;
 
       setTimeout(() => {
         const count = Math.floor(Math.random() * 3) + 2;
         const selected = [...universes].sort(() => Math.random() - 0.5).slice(0, count);
-        let result = `נמצאו ${count} גרסאות של "${name}":\n\n`;
+        let result = `נמצאו ${count} וריאנטים של "${name}":\n\n`;
 
         selected.forEach((uni, i) => {
           const attrs = randomAttributes(name);
