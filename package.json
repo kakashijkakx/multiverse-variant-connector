@@ -1,14 +1,14 @@
 {
   "name": "multiverse-variant-connector",
   "version": "1.0.0",
-  "description": "Connect variants from the multiverse",
+  "description": "מחבר גרסאות מהיקום המקביל",
   "main": "src/index.js",
   "type": "module",
   "scripts": {
     "start": "node examples/basic-usage.js",
     "example": "node examples/basic-usage.js",
     "test": "node --test test/**/*.test.js",
-    "demo": "echo Open index.html in your browser"
+    "demo": "echo פתח את index.html בדפדפן"
   },
   "keywords": [
     "multiverse",
@@ -17,7 +17,9 @@
     "parallel-universe",
     "sci-fi",
     "timeline",
-    "alternate-reality"
+    "alternate-reality",
+    "יקום-מקביל",
+    "גרסאות"
   ],
   "author": "Kakashi",
   "license": "MIT",
