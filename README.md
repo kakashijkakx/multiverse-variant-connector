@@ -1,37 +1,37 @@
-# Multiverse Variant Connector
+# מחבר גרסאות היקום המקביל
 
-> Connect variants from the multiverse.
+> חבר בין גרסאות מהיקומים המקבילים.
 
-A conceptual toolkit for discovering, linking, and synchronizing alternate versions of entities across parallel universes.
+ערכת כלים רעיונית לגילוי, קישור וסנכרון של גרסאות חלופיות של ישויות בין יקומים מקבילים.
 
-## Features
+## תכונות
 
-- **Variant Discovery** – Scan and identify alternate versions of any entity
-- **Cross-Universe Linking** – Establish stable connections between variants
-- **State Synchronization** – Optionally sync attributes across linked variants
-- **Divergence Tracking** – Monitor how variants drift over time
-- **Safe Isolation** – Keep dangerous timelines contained
+- **גילוי גרסאות** – סרוק וזהה גרסאות חלופיות של כל ישות
+- **קישור בין-יקומי** – צור חיבורים יציבים בין גרסאות
+- **סנכרון מצב** – סנכרן מאפיינים בין גרסאות מקושרות (אופציונלי)
+- **מעקב סטייה** – עקוב אחרי איך הגרסאות מתרחקות עם הזמן
+- **בידוד בטוח** – שמור על ציר-זמן מסוכנים מבודדים
 
-## Live Demo
+## הדגמה חיה
 
-Open [`index.html`](./index.html) in your browser for an interactive multiverse scanner with a starfield UI.
+פתח את [`index.html`](./index.html) בדפדפן שלך לסורק יקומים אינטראקטיבי עם ממשק שדה-כוכבים.
 
-## Installation
+## התקנה
 
 ```bash
 git clone https://github.com/kakashijkakx/multiverse-variant-connector.git
 cd multiverse-variant-connector
 ```
 
-No dependencies required (pure Node.js).
+אין תלויות חיצוניות (Node.js טהור).
 
-## Quick Start (Node.js)
+## התחלה מהירה (Node.js)
 
 ```bash
 node examples/basic-usage.js
 ```
 
-Or use it as a module:
+או השתמש כמודול:
 
 ```js
 import { MultiverseConnector } from './src/index.js';
@@ -41,41 +41,41 @@ const connector = new MultiverseConnector({
   safetyLevel: 'balanced' // 'strict' | 'balanced' | 'chaos'
 });
 
-// Discover variants of an entity
+// גלה גרסאות של ישות
 const variants = await connector.discover('Kakashi');
 
-// Connect two variants
+// חבר בין שתי גרסאות
 const link = await connector.connect(variants[0], variants[1]);
 
-// Sync a specific attribute
+// סנכרן מאפיין ספציפי
 await link.sync('chakraLevel');
 ```
 
-## Project Structure
+## מבנה הפרויקט
 
 ```
 multiverse-variant-connector/
-├── index.html              # Interactive web demo
+├── index.html              # הדגמה אינטראקטיבית באינטרנט
 ├── src/
-│   ├── index.js            # Entry point
-│   ├── connector.js        # MultiverseConnector class
-│   ├── variant.js          # Variant class
-│   └── universe.js         # Universe class
+│   ├── index.js            # נקודת כניסה
+│   ├── connector.js        # מחלקת MultiverseConnector
+│   ├── variant.js          # מחלקת Variant
+│   └── universe.js         # מחלקת Universe
 ├── examples/
-│   └── basic-usage.js      # CLI demo
+│   └── basic-usage.js      # הדגמת שורת פקודה
 ├── package.json
 ├── LICENSE
 └── README.md
 ```
 
-## Safety Levels
+## רמות בטיחות
 
-| Level      | Behavior                                      |
-|------------|-----------------------------------------------|
-| `strict`   | Only known universes, no same-universe links  |
-| `balanced` | Can discover new universes                    |
-| `chaos`    | Maximum exploration (use with caution)        |
+| רמה        | התנהגות                                          |
+|------------|--------------------------------------------------|
+| `strict`   | רק יקומים ידועים, ללא קישורים באותו יקום         |
+| `balanced` | יכול לגלות יקומים חדשים                          |
+| `chaos`    | חקירה מקסימלית (השתמש בזהירות)                   |
 
-## License
+## רישיון
 
 MIT © Kakashi
