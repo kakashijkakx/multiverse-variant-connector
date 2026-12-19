@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multiverse Variant Connector</title>
+  <title>מחבר גרסאות היקום המקביל</title>
   <style>
     :root {
       --bg: #0a0a12;
@@ -26,9 +26,9 @@
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
+      direction: rtl;
     }
 
-    /* Animated starfield */
     .stars {
       position: fixed;
       inset: 0;
@@ -156,6 +156,7 @@
       color: var(--text);
       font-size: 0.95rem;
       outline: none;
+      direction: rtl;
     }
 
     input[type="text"]:focus {
@@ -193,6 +194,8 @@
       color: #b8f0ff;
       white-space: pre-wrap;
       border: 1px solid rgba(0, 229, 255, 0.15);
+      direction: rtl;
+      text-align: right;
     }
 
     footer {
@@ -217,43 +220,42 @@
 
   <div class="container">
     <header>
-      <h1>Multiverse Variant Connector</h1>
-      <p class="subtitle">Discover, link, and synchronize alternate versions of any entity across parallel universes.</p>
-      <span class="badge">v1.0.0 &bull; MIT License</span>
+      <h1>מחבר גרסאות היקום המקביל</h1>
+      <p class="subtitle">גלה, קשר וסנכרן גרסאות חלופיות של כל ישות בין יקומים מקבילים.</p>
+      <span class="badge">גרסה 1.0.0 &bull; רישיון MIT</span>
     </header>
 
     <div class="cards">
       <div class="card">
-        <h3>🔍 Variant Discovery</h3>
-        <p>Scan known universes and uncover alternate versions of any entity.</p>
+        <h3>🔍 גילוי גרסאות</h3>
+        <p>סרוק יקומים ידועים וחשוף גרסאות חלופיות של כל ישות.</p>
       </div>
       <div class="card">
-        <h3>🔗 Cross-Universe Links</h3>
-        <p>Establish stable connections between variants from different timelines.</p>
+        <h3>🔗 קישורים בין-יקומיים</h3>
+        <p>צור חיבורים יציבים בין גרסאות מציר-זמן שונים.</p>
       </div>
       <div class="card">
-        <h3>🔄 State Sync</h3>
-        <p>Optionally synchronize attributes across linked variants safely.</p>
+        <h3>🔄 סנכרון מצב</h3>
+        <p>סנכרן מאפיינים בין גרסאות מקושרות באופן בטוח.</p>
       </div>
     </div>
 
     <div class="demo">
-      <h2>Live Demo</h2>
+      <h2>הדגמה חיה</h2>
       <div class="controls">
-        <input type="text" id="entityInput" placeholder="Enter entity name (e.g. Kakashi)" value="Kakashi" />
-        <button onclick="discover()">Discover Variants</button>
+        <input type="text" id="entityInput" placeholder="הזן שם ישות (לדוגמה: Kakashi)" value="Kakashi" />
+        <button onclick="discover()">גלה גרסאות</button>
       </div>
-      <div id="output">Ready to scan the multiverse...</div>
+      <div id="output">מוכן לסרוק את היקום המקביל...</div>
     </div>
 
     <footer>
-      Built for the multiverse &bull;
-      <a href="https://github.com/kakashijkakx/multiverse-variant-connector" target="_blank">View on GitHub</a>
+      נבנה עבור היקום המקביל &bull;
+      <a href="https://github.com/kakashijkakx/multiverse-variant-connector" target="_blank">צפה ב-GitHub</a>
     </footer>
   </div>
 
   <script>
-    // Generate starfield
     const starsEl = document.getElementById('stars');
     for (let i = 0; i < 120; i++) {
       const star = document.createElement('div');
@@ -268,31 +270,31 @@
       starsEl.appendChild(star);
     }
 
-    const alignments = ['light', 'dark', 'neutral', 'chaotic'];
+    const alignments = ['אור', 'חושך', 'ניטרלי', 'כאוטי'];
     const universes = ['Prime', 'Mirror', 'Fractured', 'Echo-7', 'Nullspace', 'Chronos-3'];
 
     function randomAttributes(name) {
       const attrs = {
-        powerLevel: Math.floor(Math.random() * 100) + 1,
-        alignment: alignments[Math.floor(Math.random() * alignments.length)],
-        timelineDrift: (Math.random() * 2 - 1).toFixed(3)
+        רמת_כוח: Math.floor(Math.random() * 100) + 1,
+        יישור: alignments[Math.floor(Math.random() * alignments.length)],
+        סטיית_ציר_זמן: (Math.random() * 2 - 1).toFixed(3)
       };
       if (name.toLowerCase().includes('kakashi')) {
-        attrs.chakraLevel = Math.floor(Math.random() * 10000) + 5000;
-        attrs.sharingans = Math.random() > 0.5 ? 1 : 2;
+        attrs.רמת_צאקרה = Math.floor(Math.random() * 10000) + 5000;
+        attrs.שארינגאנים = Math.random() > 0.5 ? 1 : 2;
       }
       return attrs;
     }
 
     function discover() {
-      const name = document.getElementById('entityInput').value.trim() || 'Unknown';
+      const name = document.getElementById('entityInput').value.trim() || 'לא ידוע';
       const output = document.getElementById('output');
-      output.textContent = `🔍 Scanning multiverse for "${name}"...\n`;
+      output.textContent = `🔍 סורק את היקום המקביל עבור "${name}"...\n`;
 
       setTimeout(() => {
         const count = Math.floor(Math.random() * 3) + 2;
         const selected = [...universes].sort(() => Math.random() - 0.5).slice(0, count);
-        let result = `Found ${count} variant(s) of "${name}":\n\n`;
+        let result = `נמצאו ${count} גרסאות של "${name}":\n\n`;
 
         selected.forEach((uni, i) => {
           const attrs = randomAttributes(name);
@@ -300,7 +302,7 @@
           result += `   ${JSON.stringify(attrs)}\n\n`;
         });
 
-        result += '✅ Scan complete.';
+        result += '✅ הסריקה הושלמה.';
         output.textContent = result;
       }, 600 + Math.random() * 400);
     }
