@@ -3,24 +3,24 @@ import assert from 'node:assert/strict';
 import { MultiverseConnector, Variant, Universe } from '../src/index.js';
 
 describe('MultiverseConnector', () => {
-  it('creates with default options', () => {
+  it('יוצר עם אפשרויות ברירת מחדל', () => {
     const connector = new MultiverseConnector();
     assert.equal(connector.originUniverse, 'Prime');
     assert.equal(connector.safetyLevel, 'strict');
   });
 
-  it('discovers variants', async () => {
+  it('מגלה גרסאות', async () => {
     const connector = new MultiverseConnector({ safetyLevel: 'balanced' });
     const variants = await connector.discover('TestEntity');
     assert.ok(Array.isArray(variants));
     assert.ok(variants.length >= 1);
   });
 
-  it('connects two variants', async () => {
+  it('מחבר בין שתי גרסאות', async () => {
     const connector = new MultiverseConnector({ safetyLevel: 'balanced' });
     const variants = await connector.discover('Linker');
 
-    // Ensure we have at least 2 by cloning if needed
+    // ודא שיש לפחות 2 על ידי שכפול אם צריך
     let a = variants[0];
     let b = variants[1] || a.cloneTo('Mirror');
 
@@ -31,7 +31,7 @@ describe('MultiverseConnector', () => {
 });
 
 describe('Variant', () => {
-  it('creates with attributes', () => {
+  it('יוצר עם מאפיינים', () => {
     const v = new Variant({
       name: 'Kakashi',
       universe: 'Prime',
@@ -43,7 +43,7 @@ describe('Variant', () => {
     assert.ok(v.id.includes('Prime'));
   });
 
-  it('clones to another universe', () => {
+  it('משכפל ליקום אחר', () => {
     const v = new Variant({ name: 'Obito', universe: 'Prime' });
     const clone = v.cloneTo('Mirror');
     assert.equal(clone.universe, 'Mirror');
@@ -53,10 +53,10 @@ describe('Variant', () => {
 });
 
 describe('Universe', () => {
-  it('finds or generates a variant', async () => {
+  it('מוצא או יוצר גרסה', async () => {
     const uni = new Universe('Test-Uni');
     const variant = await uni.findVariant('Naruto');
-    // May be null due to randomness, so just check type
+    // עשוי להיות null בגלל אקראיות, אז רק בודקים טיפוס
     if (variant) {
       assert.equal(variant.universe, 'Test-Uni');
       assert.equal(variant.name, 'Naruto');
