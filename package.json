@@ -5,19 +5,30 @@
   "main": "src/index.js",
   "type": "module",
   "scripts": {
-    "start": "node src/index.js",
+    "start": "node examples/basic-usage.js",
     "example": "node examples/basic-usage.js",
-    "test": "node --test"
+    "test": "node --test test/**/*.test.js",
+    "demo": "echo Open index.html in your browser"
   },
   "keywords": [
     "multiverse",
     "variants",
     "connector",
     "parallel-universe",
-    "sci-fi"
+    "sci-fi",
+    "timeline",
+    "alternate-reality"
   ],
   "author": "Kakashi",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kakashijkakx/multiverse-variant-connector.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kakashijkakx/multiverse-variant-connector/issues"
+  },
+  "homepage": "https://github.com/kakashijkakx/multiverse-variant-connector#readme",
   "engines": {
     "node": ">=18"
   }
