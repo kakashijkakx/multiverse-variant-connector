@@ -1,6 +1,6 @@
 /**
- * Multiverse Variant Connector
- * Main entry point
+ * מחבר גרסאות היקום המקביל
+ * נקודת כניסה ראשית
  */
 
 export { MultiverseConnector } from './connector.js';
