@@ -12,20 +12,33 @@ A conceptual toolkit for discovering, linking, and synchronizing alternate versi
 - **Divergence Tracking** – Monitor how variants drift over time
 - **Safe Isolation** – Keep dangerous timelines contained
 
+## Live Demo
+
+Open [`index.html`](./index.html) in your browser for an interactive multiverse scanner with a starfield UI.
+
 ## Installation
 
 ```bash
-npm install multiverse-variant-connector
+git clone https://github.com/kakashijkakx/multiverse-variant-connector.git
+cd multiverse-variant-connector
 ```
 
-## Quick Start
+No dependencies required (pure Node.js).
+
+## Quick Start (Node.js)
+
+```bash
+node examples/basic-usage.js
+```
+
+Or use it as a module:
 
 ```js
-import { MultiverseConnector } from 'multiverse-variant-connector';
+import { MultiverseConnector } from './src/index.js';
 
 const connector = new MultiverseConnector({
   originUniverse: 'Prime',
-  safetyLevel: 'strict'
+  safetyLevel: 'balanced' // 'strict' | 'balanced' | 'chaos'
 });
 
 // Discover variants of an entity
@@ -42,17 +55,26 @@ await link.sync('chakraLevel');
 
 ```
 multiverse-variant-connector/
+├── index.html              # Interactive web demo
 ├── src/
-│   ├── index.js
-│   ├── connector.js
-│   ├── variant.js
-│   └── universe.js
+│   ├── index.js            # Entry point
+│   ├── connector.js        # MultiverseConnector class
+│   ├── variant.js          # Variant class
+│   └── universe.js         # Universe class
 ├── examples/
-│   └── basic-usage.js
+│   └── basic-usage.js      # CLI demo
 ├── package.json
 ├── LICENSE
 └── README.md
 ```
+
+## Safety Levels
+
+| Level      | Behavior                                      |
+|------------|-----------------------------------------------|
+| `strict`   | Only known universes, no same-universe links  |
+| `balanced` | Can discover new universes                    |
+| `chaos`    | Maximum exploration (use with caution)        |
 
 ## License
 
