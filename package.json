@@ -1,14 +1,14 @@
 {
   "name": "multiverse-variant-connector",
   "version": "1.0.0",
-  "description": "מחבר גרסאות מהיקום המקביל",
+  "description": "מחבר וריאנטים רב-יקומי",
   "main": "src/index.js",
   "type": "module",
   "scripts": {
     "start": "node examples/basic-usage.js",
     "example": "node examples/basic-usage.js",
     "test": "node --test test/**/*.test.js",
-    "demo": "echo פתח את index.html בדפדפן"
+    "demo": "echo פתחו את index.html בדפדפן"
   },
   "keywords": [
     "multiverse",
@@ -18,8 +18,8 @@
     "sci-fi",
     "timeline",
     "alternate-reality",
-    "יקום-מקביל",
-    "גרסאות"
+    "רב-יקום",
+    "וריאנטים"
   ],
   "author": "Kakashi",
   "license": "MIT",
