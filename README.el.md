@@ -16,7 +16,7 @@
 
 Ανοίξτε το [`index.el.html`](./index.el.html) στον περιηγητή για διαδραστικό σαρωτή πολυσύμπαντος με διεπαφή αστεριών.
 
-Διαθέσιμα επίσης: [Εβραϊκά](./index.html) · [Κινέζικα](./index.zh.html)
+Διαθέσιμα επίσης: [Εβραϊκά](./index.html) · [繁體中文](./index.zh.html)
 
 ## Εγκατάσταση
 
@@ -43,13 +43,8 @@ const connector = new MultiverseConnector({
   safetyLevel: 'balanced' // 'strict' | 'balanced' | 'chaos'
 });
 
-// Ανακάλυψη παραλλαγών μιας οντότητας
 const variants = await connector.discover('Kakashi');
-
-// Σύνδεση δύο παραλλαγών
 const link = await connector.connect(variants[0], variants[1]);
-
-// Συγχρονισμός συγκεκριμένης ιδιότητας
 await link.sync('chakraLevel');
 ```
 
@@ -67,7 +62,7 @@ multiverse-variant-connector/
 │   └── basic-usage.js
 ├── package.json
 ├── LICENSE
-└── README.md / README.zh-CN.md / README.el.md
+└── README.md / README.zh-TW.md / README.el.md
 ```
 
 ## Επίπεδα ασφαλείας
