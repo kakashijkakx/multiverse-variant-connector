@@ -2,6 +2,8 @@
 
 > מחבר בין וריאנטים מהרב-יקום.
 
+**Languages / שפות:** [עברית](./README.md) · [中文](./README.zh-CN.md) · [Ελληνικά](./README.el.md)
+
 ערכת כלים רעיונית לגילוי, קישור וסנכרון של וריאנטים חלופיים של ישויות בין יקומים מקבילים.
 
 ## תכונות
@@ -15,6 +17,8 @@
 ## הדגמה חיה
 
 פתחו את [`index.html`](./index.html) בדפדפן לסורק רב-יקום אינטראקטיבי עם ממשק שדה-כוכבים.
+
+גם זמין: [中文](./index.zh.html) · [Ελληνικά](./index.el.html)
 
 ## התקנה
 
@@ -41,13 +45,8 @@ const connector = new MultiverseConnector({
   safetyLevel: 'balanced' // 'strict' | 'balanced' | 'chaos'
 });
 
-// גילוי וריאנטים של ישות
 const variants = await connector.discover('Kakashi');
-
-// חיבור בין שני וריאנטים
 const link = await connector.connect(variants[0], variants[1]);
-
-// סנכרון מאפיין ספציפי
 await link.sync('chakraLevel');
 ```
 
@@ -55,17 +54,17 @@ await link.sync('chakraLevel');
 
 ```
 multiverse-variant-connector/
-├── index.html              # הדגמה אינטראקטיבית באינטרנט
+├── index.html / index.zh.html / index.el.html
 ├── src/
-│   ├── index.js            # נקודת כניסה
-│   ├── connector.js        # מחלקת MultiverseConnector
-│   ├── variant.js          # מחלקת Variant
-│   └── universe.js         # מחלקת Universe
+│   ├── index.js
+│   ├── connector.js
+│   ├── variant.js
+│   └── universe.js
 ├── examples/
-│   └── basic-usage.js      # הדגמת שורת פקודה
+│   └── basic-usage.js
 ├── package.json
 ├── LICENSE
-└── README.md
+└── README.md / README.zh-CN.md / README.el.md
 ```
 
 ## רמות בטיחות
