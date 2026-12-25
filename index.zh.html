@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>多元宇宙变体连接器</title>
+  <title>多元宇宙變體連接器</title>
   <style>
     :root {
       --bg: #0a0a12;
@@ -15,7 +15,7 @@
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+      font-family: 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -48,9 +48,7 @@
       background: rgba(123, 92, 255, 0.15); border: 1px solid rgba(123, 92, 255, 0.4);
       border-radius: 999px; font-size: 0.8rem; color: var(--accent);
     }
-    .lang {
-      margin-top: 1rem; font-size: 0.85rem;
-    }
+    .lang { margin-top: 1rem; font-size: 0.85rem; }
     .lang a { color: var(--accent2); text-decoration: none; margin: 0 0.35rem; }
     .lang a:hover { text-decoration: underline; }
     .cards {
@@ -99,39 +97,39 @@
   <div class="stars" id="stars"></div>
   <div class="container">
     <header>
-      <h1>多元宇宙变体连接器</h1>
-      <p class="subtitle">发现、链接并同步平行宇宙中任何实体的替代版本。</p>
-      <span class="badge">版本 1.0.0 · MIT 许可证</span>
+      <h1>多元宇宙變體連接器</h1>
+      <p class="subtitle">發現、連結並同步平行宇宙中任何實體的替代版本。</p>
+      <span class="badge">版本 1.0.0 · MIT 授權</span>
       <div class="lang">
         <a href="index.html">עברית</a> ·
-        <a href="index.zh.html">中文</a> ·
+        <a href="index.zh.html">繁體中文</a> ·
         <a href="index.el.html">Ελληνικά</a>
       </div>
     </header>
     <div class="cards">
       <div class="card">
-        <h3>🔍 变体发现</h3>
-        <p>扫描已知宇宙，揭示任何实体的替代版本。</p>
+        <h3>🔍 變體發現</h3>
+        <p>掃描已知宇宙，揭示任何實體的替代版本。</p>
       </div>
       <div class="card">
-        <h3>🔗 跨宇宙链接</h3>
-        <p>在不同时间线的变体之间建立稳定连接。</p>
+        <h3>🔗 跨宇宙連結</h3>
+        <p>在不同時間線的變體之間建立穩定連接。</p>
       </div>
       <div class="card">
-        <h3>🔄 状态同步</h3>
-        <p>安全地在已链接变体之间同步属性。</p>
+        <h3>🔄 狀態同步</h3>
+        <p>安全地在已連結變體之間同步屬性。</p>
       </div>
     </div>
     <div class="demo">
-      <h2>实时演示</h2>
+      <h2>即時演示</h2>
       <div class="controls">
-        <input type="text" id="entityInput" placeholder="输入实体名称（例如：Kakashi）" value="Kakashi" />
-        <button onclick="discover()">发现变体</button>
+        <input type="text" id="entityInput" placeholder="輸入實體名稱（例如：Kakashi）" value="Kakashi" />
+        <button onclick="discover()">發現變體</button>
       </div>
-      <div id="output">准备扫描多元宇宙...</div>
+      <div id="output">準備掃描多元宇宙...</div>
     </div>
     <footer>
-      为多元宇宙而建 ·
+      為多元宇宙而建 ·
       <a href="https://github.com/kakashijkakx/multiverse-variant-connector" target="_blank">在 GitHub 上查看</a>
     </footer>
   </div>
@@ -149,34 +147,34 @@
       star.style.animationDelay = Math.random() * 5 + 's';
       starsEl.appendChild(star);
     }
-    const alignments = ['光明', '黑暗', '中立', '混乱'];
+    const alignments = ['光明', '黑暗', '中立', '混亂'];
     const universes = ['Prime', 'Mirror', 'Fractured', 'Echo-7', 'Nullspace', 'Chronos-3'];
     function randomAttributes(name) {
       const attrs = {
-        '力量等级': Math.floor(Math.random() * 100) + 1,
-        '阵营': alignments[Math.floor(Math.random() * alignments.length)],
-        '时间线偏差': (Math.random() * 2 - 1).toFixed(3)
+        '力量等級': Math.floor(Math.random() * 100) + 1,
+        '陣營': alignments[Math.floor(Math.random() * alignments.length)],
+        '時間線偏差': (Math.random() * 2 - 1).toFixed(3)
       };
       if (name.toLowerCase().includes('kakashi')) {
-        attrs['查克拉等级'] = Math.floor(Math.random() * 10000) + 5000;
-        attrs['写轮眼数量'] = Math.random() > 0.5 ? 1 : 2;
+        attrs['查克拉等級'] = Math.floor(Math.random() * 10000) + 5000;
+        attrs['寫輪眼數量'] = Math.random() > 0.5 ? 1 : 2;
       }
       return attrs;
     }
     function discover() {
       const name = document.getElementById('entityInput').value.trim() || '未知';
       const output = document.getElementById('output');
-      output.textContent = `🔍 正在扫描多元宇宙中的「${name}」...\n`;
+      output.textContent = `🔍 正在掃描多元宇宙中的「${name}」...\n`;
       setTimeout(() => {
         const count = Math.floor(Math.random() * 3) + 2;
         const selected = [...universes].sort(() => Math.random() - 0.5).slice(0, count);
-        let result = `找到 ${count} 个「${name}」的变体：\n\n`;
+        let result = `找到 ${count} 個「${name}」的變體：\n\n`;
         selected.forEach((uni, i) => {
           const attrs = randomAttributes(name);
           result += `${i + 1}. ${name} — ${uni}\n`;
           result += `   ${JSON.stringify(attrs)}\n\n`;
         });
-        result += '✅ 扫描完成。';
+        result += '✅ 掃描完成。';
         output.textContent = result;
       }, 600 + Math.random() * 400);
     }
