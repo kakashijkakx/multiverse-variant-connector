@@ -2,7 +2,7 @@
 
 > מחבר בין וריאנטים מהרב-יקום.
 
-**Languages / שפות:** [עברית](./README.md) · [中文](./README.zh-CN.md) · [Ελληνικά](./README.el.md)
+**Languages / שפות:** [עברית](./README.md) · [繁體中文](./README.zh-TW.md) · [Ελληνικά](./README.el.md)
 
 ערכת כלים רעיונית לגילוי, קישור וסנכרון של וריאנטים חלופיים של ישויות בין יקומים מקבילים.
 
@@ -18,7 +18,7 @@
 
 פתחו את [`index.html`](./index.html) בדפדפן לסורק רב-יקום אינטראקטיבי עם ממשק שדה-כוכבים.
 
-גם זמין: [中文](./index.zh.html) · [Ελληνικά](./index.el.html)
+גם זמין: [繁體中文](./index.zh.html) · [Ελληνικά](./index.el.html)
 
 ## התקנה
 
@@ -64,7 +64,7 @@ multiverse-variant-connector/
 │   └── basic-usage.js
 ├── package.json
 ├── LICENSE
-└── README.md / README.zh-CN.md / README.el.md
+└── README.md / README.zh-TW.md / README.el.md
 ```
 
 ## רמות בטיחות
